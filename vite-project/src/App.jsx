@@ -1,5 +1,5 @@
-import CheckList from "./components/CheckList";
+import Toggle from "./components/Toggle";
 function App() {
-  return <CheckList />;
+  return <Toggle />;
 }
 export default App;
