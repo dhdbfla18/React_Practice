@@ -1,5 +1,5 @@
-import Counter from "./components/Counter";
+import CheckList from "./components/CheckList";
 function App() {
-  return <Counter />;
+  return <CheckList />;
 }
 export default App;
