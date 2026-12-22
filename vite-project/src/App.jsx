@@ -1,5 +1,6 @@
-import Toggle from "./components/Toggle";
+import Preview from "./components/Preview";
+
 function App() {
-  return <Toggle />;
+  return <Preview />;
 }
 export default App;
