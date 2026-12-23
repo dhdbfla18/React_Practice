@@ -1,6 +1,6 @@
-import Welcome from "./components/Welcome";
+import LoopTest from "./components/LoopTest";
 
 function App() {
-  return <Welcome />;
+  return <LoopTest />;
 }
 export default App;
