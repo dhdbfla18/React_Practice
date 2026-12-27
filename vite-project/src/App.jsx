@@ -1,14 +1,18 @@
-import { useState } from "react";
-import Timer from "./components/Timer";
+import { Route, Routes } from "react-router-dom";
+import Documents from "./pages/Documents";
+import Home from "./pages/Home";
+import Upload from "./pages/Upload";
+import Nav from "./components/Nav";
 
 function App() {
-  const [show, setShow] = useState(true);
   return (
     <>
-      <div>
-        <button onClick={() => setShow(!show)}>타이머 켜기/끄기</button>
-        {show && <Timer />}
-      </div>
+      <Nav />
+      <Routes>
+        <Route element={<Home />} path="/"></Route>
+        <Route element={<Documents />} path="/documents"></Route>
+        <Route element={<Upload />} path="/upload"></Route>
+      </Routes>
     </>
   );
 }
