@@ -4,11 +4,26 @@ import { useForm } from "./components/UseFormPractice";
 function App() {
   const { values, setFieldValue, handleChange, reset } = useForm({
     title: "",
-    doctype: "",
-    file: null,
+    docType: "",
+    equipment: "",
+    files: null,
   });
 
   const [errors, setErrors] = useState({});
+
+  function buildFormData(form) {
+    const formData = new FormData();
+    formData.append("title", form.title);
+    formData.append("docType", form.docType);
+    formData.append("equipment", form.equipment);
+    formData.append("files", form.files ? form.files : null);
+
+    for (const [key, value] of formData.entries()) {
+      console.log(`key: ${key} / value: ${value}`);
+    }
+
+    return formData;
+  }
 
   // useEffect(() => {
   //   setErrors({});
@@ -22,13 +37,16 @@ function App() {
       next.title = "제목이 작성되지 않았습니다.";
     } else if (values.title.trim().length < 3)
       next.title = "제목을 3글자 이상 작성해주세요.";
-    if (!values.file) next.file = "첨부파일을 선택해주세요";
+    // if (!values.file) next.file = "첨부파일을 선택해주세요";
 
     setErrors(next);
 
     if (Object.keys(next).length > 0) return;
 
     alert("전송 준비 완료 ");
+    const infoFormDate = buildFormData(values);
+
+    console.log("현재의 FormData: " + infoFormDate);
   };
 
   const reInput = (e) => {
@@ -37,7 +55,7 @@ function App() {
   };
 
   const reFile = (e) => {
-    setFieldValue("file", e.target.files?.[0]);
+    setFieldValue("files", e.target.files);
     setErrors((prev) => ({ ...prev, [e.target.name]: "" }));
   };
 
@@ -46,11 +64,14 @@ function App() {
       <p>제목</p>
       <input type="text" name="title" onChange={reInput} />
       <p>타입</p>
-      <input type="text" name="doctype" onChange={handleChange} />
+      <input type="text" name="docType" onChange={handleChange} />
+      <p>설비</p>
+      <input type="text" name="equipment" onChange={reInput} />
       <p>파일</p>
       <input
         type="file"
-        name="file"
+        name="files"
+        multiple
         onChange={reFile}
         // onChange={(e) => setFieldValue("file", e.target.files?.[0])}
       />
